@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Text Light Sweep</title>
+
+<style>
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: #0d0d0d;
+    font-family: Arial, sans-serif;
+  }
+
+  .shine-text {
+    font-size: 3rem;
+    color: #fff;
+    position: relative;
+    background: linear-gradient(
+      90deg,
+      #ffffff 0%,
+      #ffffff 40%,
+      #00ffff 50%,
+      #ffffff 60%,
+      #ffffff 100%
+    );
+    background-size: 200% auto;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: shine 2.5s ease-out forwards;
+  }
+
+  @keyframes shine {
+    from {
+      background-position: 0% center;
+    }
+    to {
+      background-position: 200% center;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+  <h1 class="shine-text">Loading Text</h1>
+
+</body>
+</html>

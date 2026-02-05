@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Flashlight Text Sweep</title>
+
+<style>
+  body {
+    background: #c9c3a9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    font-family: "Segoe UI", sans-serif;
+  }
+
+  .text-wrap {
+    position: relative;
+  }
+
+  .text {
+    font-size: 4rem;
+    font-weight: 600;
+    color: #222;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Flashlight layer */
+  .flashlight {
+    position: absolute;
+    top: 0;
+    left: -40%;
+    width: 40%;
+    height: 100%;
+    pointer-events: none;
+    background: radial-gradient(
+      ellipse at center,
+      rgba(0,255,255,0.9) 0%,
+      rgba(0,255,255,0.6) 25%,
+      rgba(0,255,255,0.25) 45%,
+      rgba(0,255,255,0.05) 60%,
+      transparent 70%
+    );
+    filter: blur(8px);
+    mix-blend-mode: screen;
+    animation: sweep 2.8s ease-out forwards;
+  }
+
+  /* Mask flashlight only to text */
+  .text-wrap::after {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    color: #eaffff;
+    z-index: 2;
+    background: transparent;
+    
+  }
+
+  @keyframes sweep {
+    from {
+      left: - 30%;
+    }
+    to {
+      left: 100%;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+  <div class="text-wrap" data-text="FLASHLIGHT">
+    <div class="flashlight"></div>
+    <div class="text">FLASHLIGHT</div>
+  </div>
+
+</body>
+</html>
